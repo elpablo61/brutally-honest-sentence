@@ -4,5 +4,11 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-copyFileSync(join(here, "entry.txt"), join(outDir, "entry.txt"));
+
+// Deterministic entry: copy the sealed entry text byte-for-byte, nothing else.
+function writeEntry(): void {
+  mkdirSync(outDir, { recursive: true });
+  copyFileSync(join(here, "entry.txt"), join(outDir, "entry.txt"));
+}
+
+writeEntry();
